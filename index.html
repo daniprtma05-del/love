@@ -882,13 +882,9 @@
     <h2 class="birthday-surprise-title" id="surpriseTitle">Selamat Ulang Tahun!</h2>
     <div class="birthday-surprise-body" id="surpriseBody">Selamat ulang tahun sayangkuuuu!
 
-Hari ini adalah harimu sayangggggg :3. bahkan web ini juga nunggu hari iniii tauuuuuuuuu hehehe. Aku pengen kamu tahu betapa berharganya kamu bagiku.
-
-Terima kasih udahh hadir dan mewarnai hidupku sayanggggg. Semoga di usia yang baru ini, kamu semakin bahagia, semakin sukses, dan semakin cantiiiii (jujur cantinya udah kebagetan siiii).
-
-Semoga semua impianmu tercapai, dan setiap hari di tahun ini adalah momen yang indah untukmu.
-
-Happy Birthday Sayangg! 🎂💕
+HAIIII WELCOME KAMUUUU TABITA TATSBITA KHANSA JABBARINA, btww ini awalnya isinya ga gini tapi terpaksa aku ubah isinya hehehe, di sinii aku mau ngucapin selamat ulang tahun semoga di umur ini keinginan mu satu persatu tergapai, selalu di berikan kesehatan dan kebahagiaan, dan semoga jalan ke cita cita mu lancar yaa, kalaupun ga lancar atau susah percaya aja itu rencana Allah bakal lebih baik daripada rencanamu tapiii yaaa siapa yg ga pengen liat kamuu gapai semua mimpimu, jujur aja aku pengen liat kamuu gapai semuaa ituu.
+agak panjang siii ini aku juga mau nyampein beberapa hal, emmmm aku mau say sorry ajaa buat kamu di hari ulang tahun mu aku cuma bisa ngasih ucapan itupun lewat ketikan sebenernya aku pengen banget ngerayain ultahmu dan bales hadiahmu yg kamu kasi ke aku waktu ituu tapi yaaaa.... gimana hehehe takdirnya gini, aku udah nyiapin planning² pas ultahmu tapi planning Allah bedaa hehehehehhe, tapi kalo Allah takdirkan buat aku ngerayain ultah mu agak telat gapapaa siii heheheh, trusss akuuu mau bilang makasi ajaaa buat kamu udah mau hadir di hidupku dan buat kenangann yg sangattttt indahhhhhh buattt akuu walaupun yaa cuma beberapa bulan tapii jadii kenangan terbaik di tahun ini, makasiii udahh mau nerimaaa akuuu, Nerima kekuranganku, dannnn apaa yaaaa banyakkk dehhh yg  harus aku ucapin makasiii ke kamuuu saking banyak nyaa bingung akuuu.
+btw web ini ga bakal aku hapus duluu yaa sebelum aku bener² siapp hehehehehhe kali belom siap yaaa bakal tetep kyaa semua fotoo yg ada di galeri ku di medsos ku semua bakal aku hapus kalo bener² aku siap kaloo belom siap yaa bakal tetep adaa heheheheh tapi yg di sosmed udah di arsipkan kok cuma belom aku hapus ajaaa, kepanjangan gaa siiii? yauda lahhh pkoknya kann hari ini ultah mu jadii yaaa semogaaaa doa² baikku buat kamu terkabulkan tapi emang doaku baik semua sii hehehehehh , udah ahhh aku ngetik ini sampe jam 02.24  wkwkw tapi di tanggal 4 yaaa bukan 5, kelamaan mikirrr soalnyaaa, aku mauuu Bobo dulu byeeee, loveeeeee youuuuu sayangggg❤️
 
 — Danuyyy</div>
   </div>
@@ -1419,21 +1415,28 @@ const CONFIG = {
     const lockedTitle = document.getElementById('lockedTitle');
     const lockedText = document.getElementById('lockedText');
 
-    // Target date: December 5, 2026
-    const targetYear = new Date().getFullYear();
-    const targetDate = new Date(targetYear, 11, 5, 0, 0, 0, 0);
-    
-    // If Dec 5 already passed this year, target next year
-    if(new Date() > targetDate){
-      targetDate.setFullYear(targetYear + 1);
-    }
+    const unlockStorageKey = 'birthdaySurpriseUnlocked';
+    let isUnlocked = localStorage.getItem(unlockStorageKey) === 'true';
 
     function updateCountdown(){
       const now = new Date();
-      const diff = targetDate - now;
-      
-      if(diff <= 0){
-        // Birthday reached!
+      const isBirthday = now.getMonth() === 11 && now.getDate() === 5;
+
+      if(isUnlocked){
+        bdDayEl.textContent = '0';
+        bdHourEl.textContent = '0';
+        bdMinuteEl.textContent = '0';
+        bdSecondEl.textContent = '0';
+        lockedTitle.textContent = '🎉 Selamat Ulang Tahun! 🎉';
+        lockedText.textContent = 'Surat spesialmu sudah terbuka. Kamu bisa membukanya kapan saja.';
+        openBtn.disabled = false;
+        openBtn.textContent = 'Buka Surat';
+        openBtn.style.opacity = '1';
+        openBtn.style.cursor = 'pointer';
+        return;
+      }
+
+      if(isBirthday){
         bdDayEl.textContent = '0';
         bdHourEl.textContent = '0';
         bdMinuteEl.textContent = '0';
@@ -1444,22 +1447,32 @@ const CONFIG = {
         openBtn.textContent = 'Buka Surat';
         openBtn.style.opacity = '1';
         openBtn.style.cursor = 'pointer';
-      } else {
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const minutes = Math.floor((diff / 1000 / 60) % 60);
-        const seconds = Math.floor((diff / 1000) % 60);
-        
-        bdDayEl.textContent = days;
-        bdHourEl.textContent = String(hours).padStart(2, '0');
-        bdMinuteEl.textContent = String(minutes).padStart(2, '0');
-        bdSecondEl.textContent = String(seconds).padStart(2, '0');
-        
-        openBtn.disabled = true;
-        openBtn.textContent = 'Surat Terkunci';
-        openBtn.style.opacity = '0.6';
-        openBtn.style.cursor = 'not-allowed';
+        return;
       }
+
+      let targetYear = now.getFullYear();
+      if(now > new Date(targetYear, 11, 5, 0, 0, 0, 0)){
+        targetYear++;
+      }
+      const targetDate = new Date(targetYear, 11, 5, 0, 0, 0, 0);
+      const diff = targetDate - now;
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / 1000 / 60) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      bdDayEl.textContent = days;
+      bdHourEl.textContent = String(hours).padStart(2, '0');
+      bdMinuteEl.textContent = String(minutes).padStart(2, '0');
+      bdSecondEl.textContent = String(seconds).padStart(2, '0');
+
+      lockedTitle.textContent = 'Surat Ulang Tahun';
+      lockedText.textContent = 'Surat ini hanya bisa dibuka pada tanggal 5 Desember yaa sayangggg, sabarrrrr itunya masih banyak yg harus di updatee. Tunggu sampai harinya tiba ya sayang! 💖';
+      openBtn.disabled = true;
+      openBtn.textContent = 'Surat Terkunci';
+      openBtn.style.opacity = '0.6';
+      openBtn.style.cursor = 'not-allowed';
     }
 
     updateCountdown();
@@ -1467,7 +1480,12 @@ const CONFIG = {
 
     openBtn.addEventListener('click', function(){
       if(!openBtn.disabled){
+        if(!isUnlocked){
+          localStorage.setItem(unlockStorageKey, 'true');
+          isUnlocked = true;
+        }
         modal.classList.add('show');
+        updateCountdown();
       }
     });
 
